@@ -55,8 +55,16 @@ const TeamDetail = () => {
           className="glass-card rounded-3xl p-8 mb-8 neon-border"
         >
           <div className="flex flex-col md:flex-row items-center gap-6">
-            <div className="w-24 h-24 rounded-3xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-5xl">
-              {team.logo || '🎮'}
+            <div className="w-24 h-24 rounded-3xl overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/20">
+              {team.logo ? (
+                <img 
+                  src={team.logo} 
+                  alt={`Logo de ${team.name}`}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-5xl">🎮</div>
+              )}
             </div>
             <div className="text-center md:text-left flex-1">
               <div className="flex items-center gap-3 justify-center md:justify-start mb-2">
@@ -132,7 +140,7 @@ const TeamDetail = () => {
             </div>
           </motion.div>
 
-          {/* Badges */}
+          {/* Achievements */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -141,12 +149,14 @@ const TeamDetail = () => {
           >
             <h2 className="font-display font-bold text-xl mb-4 flex items-center gap-2">
               <Star className="h-5 w-5 text-accent" aria-hidden="true" />
-              Badges
+              Accomplissements
             </h2>
             <div className="grid grid-cols-2 gap-3">
               {team.badges.map((badge) => (
                 <div key={badge.id} className="p-3 rounded-xl bg-muted/50 text-center">
-                  <span className="text-3xl block mb-2">{badge.icon}</span>
+                  <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center">
+                    <Star className="h-5 w-5 text-accent-foreground" />
+                  </div>
                   <p className="font-medium text-sm">{badge.name}</p>
                   <p className="text-xs text-muted-foreground">{badge.description}</p>
                 </div>
