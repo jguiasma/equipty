@@ -36,7 +36,7 @@ export const mockTeams: Team[] = [
   {
     id: '1',
     name: 'Les Innovateurs',
-    logo: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=200&h=200&fit=crop',
+    logo: '🚀',
     slogan: 'Innover pour transformer',
     members: [
       { id: '1', name: 'Alice Martin', role: 'Capitaine', joinedAt: new Date('2024-01-15') },
@@ -54,7 +54,7 @@ export const mockTeams: Team[] = [
   {
     id: '2',
     name: 'Tech Titans',
-    logo: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=200&h=200&fit=crop',
+    logo: '⚡',
     slogan: 'La technologie au service de tous',
     members: [
       { id: '6', name: 'François Leroy', role: 'Capitaine', joinedAt: new Date('2024-01-15') },
@@ -70,7 +70,7 @@ export const mockTeams: Team[] = [
   {
     id: '3',
     name: 'Creative Minds',
-    logo: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=200&h=200&fit=crop',
+    logo: '🎨',
     slogan: 'La créativité sans limites',
     members: [
       { id: '9', name: 'Isabelle Moreau', role: 'Capitaine', joinedAt: new Date('2024-01-15') },
@@ -87,7 +87,7 @@ export const mockTeams: Team[] = [
   {
     id: '4',
     name: 'Data Warriors',
-    logo: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&h=200&fit=crop',
+    logo: '📊',
     slogan: 'Les données parlent',
     members: [
       { id: '13', name: 'Marie Dubois', role: 'Capitaine', joinedAt: new Date('2024-01-15') },
@@ -102,7 +102,7 @@ export const mockTeams: Team[] = [
   {
     id: '5',
     name: 'Green Coders',
-    logo: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=200&h=200&fit=crop',
+    logo: '🌱',
     slogan: 'Code vert, avenir brillant',
     members: [
       { id: '15', name: 'Olivier Martin', role: 'Capitaine', joinedAt: new Date('2024-01-15') },

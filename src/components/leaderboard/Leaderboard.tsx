@@ -61,21 +61,18 @@ export const Leaderboard = () => {
             }`}>
               {index + 1}
             </div>
-            <div className="w-16 h-16 mx-auto mb-3 rounded-2xl overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/20">
-              {entry.logo ? (
-                <img 
-                  src={entry.logo} 
-                  alt={`Logo de ${entry.name}`}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-3xl">🎮</div>
-              )}
-            </div>
+            <div className="text-4xl mb-3">{entry.logo || '🎮'}</div>
             <h3 className="font-display font-bold text-lg mb-1">{entry.name}</h3>
             <p className="font-display text-2xl font-bold text-accent mb-2">
               {entry.points.toLocaleString()}
             </p>
+            <div className="flex justify-center gap-1">
+              {entry.badges.slice(0, 4).map((badge) => (
+                <span key={badge.id} className="text-lg" title={badge.name}>
+                  {badge.icon}
+                </span>
+              ))}
+            </div>
           </motion.div>
         ))}
       </div>
