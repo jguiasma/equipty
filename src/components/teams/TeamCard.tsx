@@ -32,8 +32,16 @@ export const TeamCard = ({ team, rank }: TeamCardProps) => {
       >
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-3xl">
-              {team.logo || '🎮'}
+            <div className="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/20">
+              {team.logo ? (
+                <img 
+                  src={team.logo} 
+                  alt={`Logo de ${team.name}`}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-3xl">🎮</div>
+              )}
             </div>
             <div>
               <h3 className="font-display font-bold text-xl">{team.name}</h3>
@@ -79,21 +87,7 @@ export const TeamCard = ({ team, rank }: TeamCardProps) => {
           <Progress value={progress} />
         </div>
 
-        <div className="flex items-center justify-between">
-          <div className="flex gap-1">
-            {team.badges.slice(0, 5).map((badge) => (
-              <span 
-                key={badge.id} 
-                className="text-lg p-1 rounded-lg bg-muted/50" 
-                title={badge.name}
-              >
-                {badge.icon}
-              </span>
-            ))}
-            {team.badges.length > 5 && (
-              <span className="text-sm text-muted-foreground self-center">+{team.badges.length - 5}</span>
-            )}
-          </div>
+        <div className="flex items-center justify-end">
           <ChevronRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
         </div>
       </Link>
