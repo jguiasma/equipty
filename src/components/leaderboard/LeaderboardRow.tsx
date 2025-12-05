@@ -53,8 +53,16 @@ export const LeaderboardRow = ({ entry, index }: LeaderboardRowProps) => {
 
         {/* Team Info */}
         <div className="flex items-center gap-3 flex-1 min-w-0">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center text-2xl">
-            {entry.logo || '🎮'}
+          <div className="w-12 h-12 rounded-xl overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/20">
+            {entry.logo ? (
+              <img 
+                src={entry.logo} 
+                alt={`Logo de ${entry.name}`}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center text-2xl">🎮</div>
+            )}
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="font-display font-semibold text-foreground truncate">
@@ -85,22 +93,6 @@ export const LeaderboardRow = ({ entry, index }: LeaderboardRowProps) => {
             <Progress value={entry.progressToNextLevel} className="h-2" />
           </div>
 
-          {/* Badges */}
-          <div className="flex items-center gap-1 min-w-[60px]">
-            {entry.badges.slice(0, 3).map((badge, i) => (
-              <span 
-                key={badge.id} 
-                className="text-lg" 
-                title={badge.name}
-                aria-label={badge.name}
-              >
-                {badge.icon}
-              </span>
-            ))}
-            {entry.badges.length > 3 && (
-              <span className="text-xs text-muted-foreground">+{entry.badges.length - 3}</span>
-            )}
-          </div>
         </div>
 
         <ChevronRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
